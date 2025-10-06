@@ -148,24 +148,22 @@ const NotificationSystem = ({ reminders, onReminderResponse, apiUrl }) => {
       </div>
 
       {/* Demo Notification Trigger (for testing) */}
-      {process.env.NODE_ENV === 'development' && (
-        <div className="fixed bottom-4 right-4 z-50">
-          <Button
-            onClick={() => {
-              const demoReminder = {
-                id: `demo-${Date.now()}`,
-                reminder_time: new Date().toISOString(),
-                message: 'Demo reminder: This is how reminders work!'
-              };
-              showReminderNotification(demoReminder);
-            }}
-            className="btn-secondary text-sm"
-            data-testid="demo-notification-btn"
-          >
-            🔔 Test Notification
-          </Button>
-        </div>
-      )}
+      <div className="fixed bottom-4 right-4 z-50">
+        <Button
+          onClick={() => {
+            const demoReminder = {
+              id: `demo-${Date.now()}`,
+              reminder_time: new Date().toISOString(),
+              message: '🔔 Demo reminder: This is how RemindEasy notifications work!'
+            };
+            showReminderNotification(demoReminder);
+          }}
+          className="btn-secondary text-sm"
+          data-testid="demo-notification-btn"
+        >
+          🔔 Test Notification
+        </Button>
+      </div>
 
       <Toaster position="top-right" />
     </div>
