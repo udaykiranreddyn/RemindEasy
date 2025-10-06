@@ -13,6 +13,24 @@ function App() {
   const [activeReminders, setActiveReminders] = useState([]);
   const [currentView, setCurrentView] = useState('dashboard');
 
+  // Fetch reminders from backend periodically
+  useEffect(() => {
+    const fetchReminders = async () => {
+      try {
+        const response = await axios.get(`${API}/reminders`);
+        setActiveReminders(response.data);
+      } catch (error) {
+        console.error('Error fetching reminders:', error);
+      }
+    };
+
+    // Fetch immediately and then every 30 seconds
+    fetchReminders();
+    const interval = setInterval(fetchReminders, 30000);
+    
+    return () => clearInterval(interval);
+  }, []);
+
   // Global notification state
   const addReminder = (reminder) => {
     setActiveReminders(prev => [...prev, reminder]);
